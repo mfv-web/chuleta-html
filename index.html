@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi chuleta de HTML</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 32px 90px;
+            background-color: #f9fafb;
+        }
+        h1 {
+            color: #111827;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 8px;
+        }
+        h2 {
+            color: #1e40af;
+            margin-top: 32px;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 4px;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #cbd5e1;
+            margin: 24px 0;
+        }
+        code {
+            background-color: #e2e8f0;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.92em;
+        }
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 12px;
+            background-color: #fff;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #e0e7ff;
+            color: #1e3a8a;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .indice {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 12px 18px;
+            border-radius: 4px;
+            margin: 16px 0 24px;
+        }
+        .indice ul {
+            margin: 6px 0 0;
+            padding-left: 20px;
+        }
+        .nota-box {
+            background-color: #fefce8;
+            border-left: 4px solid #eab308;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        li:target, tr:target {
+            background-color: #fef08a;
+            border-radius: 4px;
+            padding: 2px 6px;
+            transition: background-color 0.4s ease;
+        }
+        .ref-link {
+            font-size: 0.88em;
+            margin-left: 6px;
+        }
+
+        /* Botones inline para probar */
+        .btn-probar {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 0.78em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        .btn-probar:hover {
+            background-color: #dbeafe;
+            border-color: #93c5fd;
+        }
+
+        /* Botón flotante */
+        #fab-practica {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 20px;
+            font-size: 0.95em;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+            cursor: pointer;
+            z-index: 1000;
+        }
+        #fab-practica:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Panel / cajón flotante lateral */
+        #panel-practica {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: 440px;
+            max-width: 96vw;
+            height: 100vh;
+            background-color: #ffffff;
+            box-shadow: -6px 0 24px rgba(15, 23, 42, 0.18);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.25s ease;
+        }
+        #panel-practica.abierto {
+            right: 0;
+        }
+        .panel-header {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .panel-header h3 {
+            margin: 0;
+            font-size: 1em;
+        }
+        #btn-cerrar-panel {
+            background: transparent;
+            border: none;
+            color: #f8fafc;
+            font-size: 1.4em;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+        .panel-body {
+            padding: 14px 18px;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .panel-body label {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #334155;
+        }
+        #codigo-prueba {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 140px;
+            padding: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88em;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            background-color: #f8fafc;
+            resize: vertical;
+            tab-size: 4;
+        }
+        .panel-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn-primario {
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 14px;
+            font-size: 0.88em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primario:hover {
+            background-color: #1d4ed8;
+        }
+        .btn-secundario {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 12px;
+            font-size: 0.88em;
+            cursor: pointer;
+        }
+        .btn-secundario:hover {
+            background-color: #cbd5e1;
+        }
+        #vista-previa {
+            width: 100%;
+            min-height: 160px;
+            border: 1px dashed #94a3b8;
+            border-radius: 6px;
+            background-color: #ffffff;
+        }
+        details.reto {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.88em;
+        }
+        details.reto summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        details.reto-grupo {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-top: 8px;
+        }
+        details.reto-grupo > summary {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9em;
+            color: #1e293b;
+        }
+        details.reto-grupo details.reto {
+            margin-top: 6px;
+        }
+        details.reto-mezcla {
+            background-color: #fefce8;
+            border-color: #fde047;
+        }
+        details.reto-mezcla > summary {
+            color: #854d0e;
+        }
+        .registro-lista {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .registro-item {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 8px 10px;
+            font-size: 0.82em;
+        }
+        .registro-item pre {
+            margin: 6px 0;
+            padding: 8px;
+            font-size: 0.9em;
+        }
+        .registro-item-acciones {
+            display: flex;
+            gap: 6px;
+        }
+        .etiqueta-seccion {
+            font-size: 0.82em;
+            color: #64748b;
+            margin: 0;
+        }
+        #chequeo-estructura {
+            font-size: 0.84em;
+            padding: 9px 11px;
+            border-radius: 5px;
+            display: none;
+            font-weight: 500;
+        }
+        #chequeo-estructura.ok {
+            display: block !important;
+            background-color: #dcfce7 !important;
+            color: #166534 !important;
+            border-left: 4px solid #22c55e !important;
+        }
+        #chequeo-estructura.aviso {
+            display: block !important;
+            background-color: #fef9c3 !important;
+            color: #854d0e !important;
+            border-left: 4px solid #eab308 !important;
+        }
+        #reto-activo-banner {
+            display: none;
+            background-color: #e0e7ff;
+            border-left: 4px solid #4f46e5;
+            padding: 8px 10px;
+            border-radius: 5px;
+            font-size: 0.82em;
+            color: #1e1b4b;
+            flex-direction: column;
+            gap: 6px;
+        }
+        #reto-activo-banner.visible {
+            display: flex;
+        }
+        .reto-banner-cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        #reto-activo-instrucciones {
+            margin: 0;
+            line-height: 1.45;
+            color: #312e81;
+        }
+        #reto-activo-instrucciones code {
+            background-color: rgba(255, 255, 255, 0.75);
+            color: #1e1b4b;
+            padding: 1px 4px;
+            font-size: 0.92em;
+        }
+        #btn-salir-reto {
+            background: transparent;
+            border: 1px solid #818cf8;
+            color: #312e81;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.85em;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #btn-salir-reto:hover {
+            background-color: #c7d2fe;
+        }
+        .btn-intentar-reto {
+            margin-top: 6px;
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 0.8em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-intentar-reto:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mi chuleta de HTML</h1>
+    <p>Apuntes rápidos de lo que voy practicando.</p>
+
+    <div class="indice">
+        <strong>Índice rápido:</strong>
+        <ul>
+            <li><a href="#estructura">1. Estructura básica</a></li>
+            <li><a href="#texto">2. Etiquetas de texto, bloques y saltos</a></li>
+            <li><a href="#listas">3. Listas y sus variantes</a></li>
+            <li><a href="#tablas">4. Tablas (básico)</a></li>
+            <li><a href="#entidades">5. Entidades HTML</a></li>
+            <li><a href="#enlaces-imagenes-iframes">6. Enlaces, imágenes e iframes</a></li>
+            <li><a href="#notas-clase">7. Notas de ejercicios (lo que suele fallar)</a></li>
+        </ul>
+    </div>
+    <hr>
+
+    <h2 id="estructura">1. Estructura básica <button type="button" class="btn-probar" data-tpl="estructura">Probar</button></h2>
+    <p>Sirve para que el navegador entienda que es HTML5 y acepte tildes y eñes. <code>&lt;!DOCTYPE html&gt;</code> activa el modo estándar (evita el modo «quirks» de compatibilidad antigua), <code>lang</code> ayuda a lectores de pantalla y traductores, y <code>charset="UTF-8"</code> define la codificación.</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mi prueba&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Estructura OK&lt;/h1&gt;
+    &lt;p&gt;Tildes: á, é, í, ó, ú &amp;mdash; eñe: ñ&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h2 id="texto">2. Etiquetas de texto, bloques y saltos</h2>
+    <ul>
+        <li><b>&lt;h1&gt; a &lt;h6&gt;:</b> Títulos (de más grande/importante a más pequeño). <button type="button" class="btn-probar" data-tpl="headings">Probar</button></li>
+        <li><b>&lt;p&gt;:</b> Párrafo (mete margen vertical arriba y abajo por defecto). <button type="button" class="btn-probar" data-tpl="p">Probar</button></li>
+        <li id="ref-br"><b>&lt;br&gt;:</b> Salto de línea dentro del mismo párrafo (sin cierre). Patrón para líneas pegadas: <code>&lt;p&gt;Línea 1&lt;br&gt;Línea 2&lt;/p&gt;</code>. <button type="button" class="btn-probar" data-tpl="br">Probar</button></li>
+        <li><b>&lt;hr&gt;:</b> Línea horizontal separadora (sin cierre). <button type="button" class="btn-probar" data-tpl="hr">Probar</button></li>
+        <li><b>&lt;b&gt; / &lt;strong&gt;:</b> Negrita (<code>&lt;strong&gt;</code> además da énfasis semántico). <button type="button" class="btn-probar" data-tpl="bold">Probar</button></li>
+        <li><b>&lt;i&gt; / &lt;em&gt;:</b> Cursiva (<code>&lt;em&gt;</code> además da énfasis semántico). <button type="button" class="btn-probar" data-tpl="italic">Probar</button></li>
+        <li id="ref-blockquote"><b>&lt;blockquote&gt;:</b> Cita en bloque (mete sangría por defecto en el navegador). <em>Apaño de clase:</em> en la tortilla se usó para sangrar visualmente, aunque semánticamente es para citas. <button type="button" class="btn-probar" data-tpl="blockquote">Probar</button></li>
+        <li><b>&lt;code&gt;:</b> Código en línea (letra monoespaciada). <button type="button" class="btn-probar" data-tpl="code">Probar</button></li>
+        <li id="ref-pre"><b>&lt;pre&gt;&lt;code&gt;:</b> Bloque de código. Respeta <b>todos</b> los espacios, tabulaciones y saltos de línea (¡pegar el texto a la izquierda si no quieres sangría!; si dejas tabuladores delante de <code>Host: exemplo.local</code>, sale desplazado a la derecha). <button type="button" class="btn-probar" data-tpl="pre">Probar</button></li>
+    </ul>
+
+    <h2 id="listas">3. Listas y sus variantes</h2>
+    <p>Todas usan <b>&lt;li&gt;</b> para cada elemento. Si anidas una lista dentro de otra, métela <b>dentro</b> del <code>&lt;li&gt;</code> correspondiente, no suelta entre medias.</p>
+    <ul>
+        <li><b>&lt;ul&gt; (lista desordenada / viñetas):</b> <button type="button" class="btn-probar" data-tpl="ul">Probar</button>
+            <ul>
+                <li><code>type="disc"</code> &rarr; círculo relleno (por defecto).</li>
+                <li><code>type="circle"</code> &rarr; círculo hueco.</li>
+                <li><code>type="square"</code> &rarr; cuadrado.</li>
+            </ul>
+        </li>
+        <li><b>&lt;ol&gt; (lista ordenada / numerada):</b> <button type="button" class="btn-probar" data-tpl="ol">Probar</button>
+            <ul>
+                <li><code>start="5"</code> &rarr; empieza a contar en el número indicado (ej. 5, 6, 7...).</li>
+                <li><code>reversed</code> &rarr; cuenta hacia atrás (no necesita valor, ej. <code>&lt;ol reversed&gt;</code>).</li>
+                <li><code>type="1"</code> &rarr; números normales (1, 2, 3... por defecto).</li>
+                <li><code>type="a"</code> &rarr; letras minúsculas (a, b, c...).</li>
+                <li><code>type="A"</code> &rarr; letras mayúsculas (A, B, C...).</li>
+                <li><code>type="i"</code> &rarr; números romanos minúsculas (i, ii, iii...).</li>
+                <li><code>type="I"</code> &rarr; números romanos mayúsculas (I, II, III...).</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2 id="tablas">4. Tablas (básico) <button type="button" class="btn-probar" data-tpl="tabla">Probar</button></h2>
+    <p>Para que se vean las líneas en HTML puro sin CSS puedes usar <code>border="1"</code> y <code>cellpadding="5"</code> (atributos heredados de HTML4, obsoletos en HTML5; en CSS equivalen a <code>border</code>/<code>border-collapse</code> y <code>padding</code>).</p>
+    <ul>
+        <li><b><code>border="1"</code>:</b> grosor en píxeles del borde exterior y de las celdas (<code>0</code> sin borde; números enteros no negativos, en la práctica <code>1</code>–<code>3</code>).</li>
+        <li><b><code>cellpadding="5"</code>:</b> relleno interior en píxeles entre el texto y los bordes de cada celda (<code>0</code> pegado; valores moderados como <code>4</code>–<code>10</code>). <em>Tip:</em> en HTML5 moderno se prefiere CSS (<code>border-collapse: collapse</code> y <code>padding</code>).</li>
+    </ul>
+    <ul>
+        <li><b>&lt;table&gt;:</b> Contenedor de la tabla.</li>
+        <li><b>&lt;tr&gt;:</b> Fila (<em>table row</em>).</li>
+        <li><b>&lt;th&gt;:</b> Celda de encabezado (sale en negrita y centrada).</li>
+        <li><b>&lt;td&gt;:</b> Celda normal de datos (<em>table data</em>).</li>
+    </ul>
+
+    <h2 id="entidades">5. Entidades HTML <button type="button" class="btn-probar" data-tpl="entidades">Probar</button></h2>
+    <p>Siempre empiezan por <b>&amp;</b> y terminan por <b>;</b>. Con <code>UTF-8</code> muchos símbolos van directos, pero <b>&lt;</b>, <b>&gt;</b> y <b>&amp;</b> conviene escaparlos siempre para que el navegador no los confunda con etiquetas HTML.</p>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Código (lo que escribes)</th>
+            <th>Símbolo</th>
+            <th>Significado / uso</th>
+        </tr>
+        <tr><td>&amp;lt;</td><td>&lt;</td><td>Less than (menor que)</td></tr>
+        <tr><td>&amp;gt;</td><td>&gt;</td><td>Greater than (mayor que)</td></tr>
+        <tr id="ref-amp"><td>&amp;amp;</td><td>&amp;</td><td>Ampersand (escapar &amp;)</td></tr>
+        <tr><td>&amp;quot;</td><td>&quot;</td><td>Comillas dobles</td></tr>
+        <tr><td>&amp;apos;</td><td>&apos;</td><td>Comilla simple / apóstrofe</td></tr>
+        <tr><td>&amp;mdash;</td><td>&mdash;</td><td>Em dash (raya larga)</td></tr>
+        <tr><td>&amp;ndash;</td><td>&ndash;</td><td>En dash (raya media / rangos)</td></tr>
+        <tr><td>&amp;nbsp;</td><td>(espacio)</td><td>Espacio inseparable</td></tr>
+        <tr><td>&amp;hellip;</td><td>&hellip;</td><td>Puntos suspensivos</td></tr>
+        <tr><td>&amp;copy;</td><td>&copy;</td><td>Copyright</td></tr>
+        <tr><td>&amp;reg;</td><td>&reg;</td><td>Marca registrada</td></tr>
+        <tr><td>&amp;trade;</td><td>&trade;</td><td>Marca comercial</td></tr>
+        <tr><td>&amp;euro;</td><td>&euro;</td><td>Euro</td></tr>
+        <tr><td>&amp;#36;</td><td>&#36;</td><td>Dólar (o $ directo en UTF-8)</td></tr>
+        <tr><td>&amp;pound;</td><td>&pound;</td><td>Libra esterlina</td></tr>
+        <tr><td>&amp;yen;</td><td>&yen;</td><td>Yen</td></tr>
+        <tr><td>&amp;cent;</td><td>&cent;</td><td>Centavo</td></tr>
+        <tr><td>&amp;deg;</td><td>&deg;</td><td>Grado</td></tr>
+        <tr><td>&amp;plusmn;</td><td>&plusmn;</td><td>Más/menos</td></tr>
+        <tr><td>&amp;times;</td><td>&times;</td><td>Multiplicación</td></tr>
+        <tr><td>&amp;divide;</td><td>&divide;</td><td>División</td></tr>
+        <tr><td>&amp;ne;</td><td>&ne;</td><td>Distinto de</td></tr>
+        <tr><td>&amp;le; / &amp;ge;</td><td>&le; / &ge;</td><td>Menor o igual / mayor o igual</td></tr>
+        <tr><td>&amp;rarr; / &amp;larr;</td><td>&rarr; / &larr;</td><td>Flecha derecha / izquierda</td></tr>
+        <tr><td>&amp;iquest; / &amp;iexcl;</td><td>&iquest; / &iexcl;</td><td>Apertura interrogación / exclamación</td></tr>
+        <tr><td>&amp;ntilde; / &amp;Ntilde;</td><td>&ntilde; / &Ntilde;</td><td>Eñe minúscula / mayúscula</td></tr>
+    </table>
+    <p class="nota-box"><small>Nota sobre <code>&amp;</code>: si va seguido de espacio a veces «cuela» en pantalla, pero conviene usar <code>&amp;amp;</code> para evitar colisiones y fallos en validadores.</small></p>
+
+    <hr>
+    <h2 id="enlaces-imagenes-iframes">6. Enlaces, imágenes e iframes <button type="button" class="btn-probar" data-tpl="enlaces">Probar todo</button></h2>
+    <ul>
+        <li><b><code>&lt;a href="..."&gt;</code>:</b> Enlace a otra página, archivo o sección. <button type="button" class="btn-probar" data-tpl="enlace">Probar</button>
+            <ul>
+                <li><code>href</code>: ruta relativa (ej. <code>tortilla-de-patacas.html</code>) o URL completa (<code>https://...</code>).</li>
+                <li><code>target="_blank"</code>: abre en pestaña nueva; pon siempre <code>rel="noopener noreferrer"</code> para que la pestaña abierta no pueda controlar ni redirigir la tuya (<code>window.opener</code>).</li>
+                <li><code>download</code>: sugiere descargar el archivo en vez de solo abrirlo (en <code>file://</code> o según servidor puede variar).</li>
+            </ul>
+        </li>
+        <li><b><code>&lt;img&gt;</code>:</b> Imagen sin etiqueta de cierre. <button type="button" class="btn-probar" data-tpl="imagen">Probar</button>
+            <ul>
+                <li><code>src</code>: ruta local o URL de la imagen.</li>
+                <li><code>alt</code>: texto alternativo (accesibilidad y respaldo si falla la carga).</li>
+                <li><code>width</code> / <code>height</code>: ancho y alto en píxeles (reserva el hueco y evita saltos de diseño al cargar).</li>
+                <li><code>title</code>: texto emergente (tooltip) al pasar el ratón.</li>
+            </ul>
+        </li>
+        <li><b><code>&lt;iframe&gt;</code>:</b> Incrusta otra página web o mapa dentro de la tuya. <button type="button" class="btn-probar" data-tpl="iframe">Probar</button>
+            <ul>
+                <li><code>src</code>, <code>width</code>, <code>height</code>, <code>title</code>: origen, dimensiones y título descriptivo.</li>
+                <li><code>loading="lazy"</code>: retrasa la carga hasta que el usuario se acerca (ahorra datos y acelera el inicio; algunas webs o mapas pueden bloquear la incrustación con cabeceras de seguridad).</li>
+            </ul>
+        </li>
+    </ul>
+    <p class="nota-box"><small>Nota de rutas: respeta mayúsculas/minúsculas y nombres exactos; si el archivo tiene espacios, mejor usa guiones o <code>%20</code>.</small></p>
+
+    <hr>
+    <h2 id="notas-clase">7. Notas de ejercicios (lo que suele fallar)</h2>
+    <ul>
+        <li><b>Sangría rápida vs. semántica:</b> <code>&lt;blockquote&gt;</code> da sangría visual, pero no es un párrafo normal. <a class="ref-link" href="#ref-blockquote">[Ir a &lt;blockquote&gt; &uarr;]</a></li>
+        <li><b>Dos líneas sin hueco extra:</b> usa un solo <code>&lt;p&gt;</code> con <code>&lt;br&gt;</code> en medio. <a class="ref-link" href="#ref-br">[Ir a &lt;br&gt; &uarr;]</a></li>
+        <li><b>Sangría accidental en código:</b> dentro de <code>&lt;pre&gt;&lt;code&gt;</code>, pega al margen izquierdo la línea que no quieras desplazada. <a class="ref-link" href="#ref-pre">[Ir a &lt;pre&gt;&lt;code&gt; &uarr;]</a></li>
+        <li><b>Ampersand suelto:</b> aunque a veces se vea bien, escapa con <code>&amp;amp;</code>. <a class="ref-link" href="#ref-amp">[Ir a Entidades HTML &uarr;]</a></li>
+            <li><b>Rutas y descargas locales:</b> respeta nombres exactos y mayúsculas; evita espacios en archivos (usa guiones o <code>%20</code>), y recuerda que <code>download</code> puede variar en <code>file://</code>. <a class="ref-link" href="#enlaces-imagenes-iframes">[Ir a Enlaces &uarr;]</a></li>
+    </ul>
+
+    <!-- Botón flotante para abrir la zona de prácticas -->
+    <button type="button" id="fab-practica" title="Abrir panel de prácticas">Probar HTML</button>
+
+    <!-- Panel flotante lateral -->
+    <aside id="panel-practica" aria-label="Panel de prácticas HTML">
+        <div class="panel-header">
+            <h3>Zona de prácticas HTML</h3>
+            <button type="button" id="btn-cerrar-panel" title="Cerrar">&times;</button>
+        </div>
+        <div class="panel-body">
+            <p class="etiqueta-seccion">Pulsa <strong>Probar</strong> en cualquier elemento de la chuleta o escribe aquí directamente.</p>
+
+            <div id="reto-activo-banner">
+                <div class="reto-banner-cabecera">
+                    <span><strong>Reto activo:</strong> <span id="reto-activo-titulo"></span></span>
+                    <button type="button" id="btn-salir-reto" title="Volver al modo libre">Salir del reto</button>
+                </div>
+                <p id="reto-activo-instrucciones"></p>
+            </div>
+
+            <div>
+                <label for="codigo-prueba">Tu código HTML:</label>
+                <textarea id="codigo-prueba" placeholder="Escribe HTML aquí y pulsa «Ver resultado»..."></textarea>
+            </div>
+
+            <div class="panel-acciones">
+                <button type="button" class="btn-primario" id="btn-ejecutar">Ver resultado</button>
+                <button type="button" class="btn-secundario" id="btn-deshacer" title="Deshacer último cambio (Ctrl+Z)">Deshacer</button>
+                <button type="button" class="btn-secundario" id="btn-guardar">Guardar en registro</button>
+                <button type="button" class="btn-secundario" id="btn-limpiar">Limpiar</button>
+            </div>
+
+            <div id="chequeo-estructura"></div>
+
+            <div>
+                <label for="vista-previa">Vista previa:</label>
+                <iframe id="vista-previa" title="Vista previa de práctica"></iframe>
+            </div>
+
+            <hr style="margin: 8px 0;">
+
+            <div>
+                <label>Retos por apartados:</label>
+
+                <details class="reto-grupo">
+                    <summary>1. Estructura básica (2 retos)</summary>
+                    <details class="reto">
+                        <summary>Reto 1.1: Esqueleto completo con tildes y eñe</summary>
+                        <p>Escribe desde cero <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html lang="es"&gt;</code>, <code>&lt;head&gt;</code> con <code>&lt;meta charset="UTF-8"&gt;</code> y <code>&lt;title&gt;</code>, y un <code>&lt;body&gt;</code> con un <code>&lt;h1&gt;</code> y una frase con tildes y ñ. Pulsa <strong>Ver resultado</strong> para comprobar el aviso verde.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="1.1">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 1.2: Caza el fallo de cierre</summary>
+                        <p>Carga la plantilla de <em>Estructura básica</em>, borra adrede <code>&lt;/head&gt;</code> o el <code>charset</code> y pulsa <strong>Ver resultado</strong> para ver cómo te avisa el comprobador.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="1.2">Practicar y corregir</button>
+                    </details>
+                </details>
+
+                <details class="reto-grupo">
+                    <summary>2. Texto, bloques y saltos (4 retos)</summary>
+                    <details class="reto">
+                        <summary>Reto 2.1: Jerarquía de títulos y separador</summary>
+                        <p>Crea un <code>&lt;h1&gt;</code>, un <code>&lt;h2&gt;</code> y un <code>&lt;h3&gt;</code> separados por una línea horizontal (<code>&lt;hr&gt;</code>) entre el <code>&lt;h2&gt;</code> y el <code>&lt;h3&gt;</code>.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="2.1">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 2.2: Dos líneas pegadas vs. dos párrafos</summary>
+                        <p>Escribe primero dos frases pegadas usando un solo <code>&lt;p&gt;</code> con <code>&lt;br&gt;</code>, y debajo otras dos frases en dos <code>&lt;p&gt;</code> distintos para ver la diferencia de espacio.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="2.2">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 2.3: Énfasis y cita en bloque</summary>
+                        <p>Redacta un párrafo combinando <code>&lt;strong&gt;</code> y <code>&lt;em&gt;</code>, y debajo añade un <code>&lt;blockquote&gt;</code> con una frase o nota.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="2.3">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 2.4: Bloque de código alineado</summary>
+                        <p>Escribe un <code>&lt;pre&gt;&lt;code&gt;</code> con dos líneas pegadas al margen izquierdo (sin tabuladores extra delante de la segunda), y menciona una etiqueta en línea con <code>&lt;code&gt;</code> fuera del bloque.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="2.4">Practicar y corregir</button>
+                    </details>
+                </details>
+
+                <details class="reto-grupo">
+                    <summary>3. Listas y variantes (4 retos)</summary>
+                    <details class="reto">
+                        <summary>Reto 3.1: Viñetas con type="circle" y "square"</summary>
+                        <p>Crea una lista <code>&lt;ul type="circle"&gt;</code> con 3 elementos y otra <code>&lt;ul type="square"&gt;</code> con 2 elementos.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="3.1">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 3.2: Lista numerada desde 10</summary>
+                        <p>Crea un <code>&lt;ol start="10"&gt;</code> con 3 elementos y muestra <code>&lt;hr&gt;</code> como texto seguido de <code>&mdash;</code>.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="3.2">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 3.3: Lista al revés y en romanos</summary>
+                        <p>Haz una lista <code>&lt;ol reversed&gt;</code> (cuenta atrás de 3 a 1) y otra con <code>type="I"</code> (I, II, III).</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="3.3">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 3.4: Lista anidada dentro de &lt;li&gt;</summary>
+                        <p>Crea un <code>&lt;ol type="a"&gt;</code> donde el segundo elemento tenga dentro de su <code>&lt;li&gt;</code> una sublista <code>&lt;ul type="disc"&gt;</code> con 2 puntos.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="3.4">Practicar y corregir</button>
+                    </details>
+                </details>
+
+                <details class="reto-grupo">
+                    <summary>4. Tablas (4 retos)</summary>
+                    <details class="reto">
+                        <summary>Reto 4.1: Tabla básica de 3 columnas</summary>
+                        <p>Crea una tabla con <code>border="1" cellpadding="5"</code> que tenga una fila de encabezados (<code>&lt;th&gt;</code>: Etiqueta, Tipo, Cierre) y 2 filas de datos (<code>&lt;td&gt;</code>).</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="4.1">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 4.2: Tabla de entidades</summary>
+                        <p>Haz una tabla de 2 columnas (<em>Código</em> y <em>Símbolo</em>) mostrando al menos 3 entidades escapadas (por ejemplo <code>&amp;amp;lt;</code> &rarr; <code>&amp;lt;</code>).</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="4.2">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 4.3: Comparativa de tarifas con monedas</summary>
+                        <p>Crea una <code>&lt;table border="1" cellpadding="5"&gt;</code> de 3 columnas (Plan, Precio, Límite) con al menos 2 filas de datos usando <code>&amp;euro;</code> o <code>&#36;</code> y <code>&amp;le;</code> o <code>&amp;ge;</code>.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="4.3">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 4.4: Forense HTML — tabla sin cerrar</summary>
+                        <p>Carga la plantilla de <em>Tablas</em>, borra <code>&lt;/table&gt;</code> o un <code>&lt;/tr&gt;</code> y pulsa <strong>Ver resultado</strong> para comprobar que el detector caza el fallo; luego repara la tabla.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="4.4">Practicar y corregir</button>
+                    </details>
+                </details>
+
+                <details class="reto-grupo">
+                    <summary>5. Entidades HTML (3 retos)</summary>
+                    <details class="reto">
+                        <summary>Reto 5.1: Escapar etiquetas y ampersand</summary>
+                        <p>Escribe un párrafo que muestre literalmente en pantalla: <code>Usa &lt;p&gt; y &amp; correctamente</code> (usando <code>&amp;lt;</code>, <code>&amp;gt;</code> y <code>&amp;amp;</code>).</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="5.1">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 5.2: Monedas y temperaturas</summary>
+                        <p>Crea una frase con <code>&amp;euro;</code>, <code>&amp;#36;</code> (dólar), <code>&amp;pound;</code>, <code>&amp;deg;</code> (grados) y <code>&amp;mdash;</code> (raya larga).</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="5.2">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 5.3: Símbolos matemáticos y flechas</summary>
+                        <p>Escribe una línea usando <code>&amp;times;</code>, <code>&amp;divide;</code>, <code>&amp;ne;</code>, <code>&amp;le;</code>, <code>&amp;ge;</code> y <code>&amp;rarr;</code>.</p>
+                                            <button type="button" class="btn-intentar-reto" data-reto="5.3">Practicar y corregir</button>
+                    </details>
+                </details>
+
+                <details class="reto-grupo">
+                    <summary>6. Enlaces, imágenes e iframes (5 retos)</summary>
+                    <details class="reto">
+                        <summary>Reto 6.1: Enlace externo seguro, interno y descarga</summary>
+                        <p>Crea una lista <code>&lt;ul&gt;</code> con tres enlaces <code>&lt;a&gt;</code>: uno externo con <code>target="_blank"</code> y <code>rel="noopener noreferrer"</code>, otro interno a <code>s2_exercicio2_iframe.html</code> (misma pestaña) y otro a <code>tortilla-de-patacas.html</code> con <code>download</code>.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="6.1">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 6.2: Imagen con respaldo alt y tooltip</summary>
+                        <p>Añade una etiqueta <code>&lt;img&gt;</code> con <code>src</code>, <code>alt</code> descriptivo, <code>width</code>, <code>height</code> y <code>title</code>.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="6.2">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 6.3: Mapa incrustado con iframe</summary>
+                        <p>Inserta un <code>&lt;iframe&gt;</code> con <code>src</code>, <code>width</code>, <code>height</code>, <code>title</code> y <code>loading="lazy"</code>.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="6.3">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 6.4: Índice navegable con anclas</summary>
+                        <p>Crea una lista <code>&lt;ul&gt;</code> con al menos 2 enlaces internos a anclas (<code>href="#..."</code>) y sus destinos correspondientes en la página.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="6.4">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto 6.5: Ficha completa media + descarga</summary>
+                        <p>Combina un enlace con <code>target="_blank"</code> y <code>rel="noopener noreferrer"</code>, un enlace <code>download</code>, una <code>&lt;img&gt;</code> con <code>alt</code> y un <code>&lt;iframe&gt;</code> con <code>loading="lazy"</code>.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="6.5">Practicar y corregir</button>
+                    </details>
+                </details>
+
+                <details class="reto-grupo reto-mezcla">
+                    <summary>7. Mezcla y repaso final (6 retos)</summary>
+                    <details class="reto">
+                        <summary>Reto M1: Mini-ficha de receta</summary>
+                        <p>Combina <code>&lt;h2&gt;</code>, una <code>&lt;ul type="circle"&gt;</code> de ingredientes, una <code>&lt;ol&gt;</code> de pasos, un <code>&lt;blockquote&gt;</code> como truco y un <code>&lt;p&gt;</code> con <code>&lt;br&gt;</code> y <code>&amp;copy;</code> al final.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="M1">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto M2: Mini-guía de terminal y tabla</summary>
+                        <p>Combina un <code>&lt;h2&gt;</code>, un <code>&lt;pre&gt;&lt;code&gt;</code> alineado a la izquierda, un <code>&lt;hr&gt;</code> y una pequeña <code>&lt;table border="1" cellpadding="5"&gt;</code> con 2 filas explicando el comando.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="M2">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto M3: Cartel de evento con fecha y requisitos</summary>
+                        <p>Combina <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;hr&gt;</code>, un <code>&lt;p&gt;</code> con <code>&lt;br&gt;</code>, una <code>&lt;ul&gt;</code> con al menos 2 requisitos y <code>&amp;euro;</code> o <code>&amp;copy;</code>.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="M3">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto M4: Ranking inverso con énfasis</summary>
+                        <p>Crea una lista <code>&lt;ol reversed&gt;</code> con 3 elementos que incluya <code>&lt;strong&gt;</code> y <code>&lt;em&gt;</code> en su interior.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="M4">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto M5: Manual de bolsillo con código y tabla</summary>
+                        <p>Combina <code>&lt;h2&gt;</code>, <code>&lt;pre&gt;&lt;code&gt;</code> alineado, <code>&lt;code&gt;</code> en línea fuera de <code>&lt;pre&gt;</code> y una <code>&lt;table&gt;</code> con entidades escapadas (<code>&amp;amp;</code>).</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="M5">Practicar y corregir</button>
+                    </details>
+                    <details class="reto">
+                        <summary>Reto M6: Forense HTML — enlace inseguro y anidación</summary>
+                        <p>Escribe un bloque con un enlace <code>target="_blank"</code> que incluya <code>rel="noopener noreferrer"</code> y una lista anidada correcta dentro de <code>&lt;li&gt;</code>.</p>
+                        <button type="button" class="btn-intentar-reto" data-reto="M6">Practicar y corregir</button>
+                    </details>
+                </details>
+            </div>
+
+            <div>
+                <label>Registro de mini-pruebas (guardado en el navegador):</label>
+                <ul id="lista-registro" class="registro-lista"></ul>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        const plantillas = {
+            estructura: `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi prueba</title>
+</head>
+<body>
+    <h1>Estructura OK</h1>
+    <p>Tildes: á, é, í, ó, ú &mdash; eñe: ñ</p>
+</body>
+</html>`,
+            headings: `<h1>Título h1</h1>
+<h2>Título h2</h2>
+<h3>Título h3</h3>`,
+            p: `<p>Este es un primer párrafo.</p>
+<p>Este es un segundo párrafo con margen vertical.</p>`,
+            br: `<p>Línea 1<br>Línea 2 (sin hueco extra entre ambas)</p>`,
+            hr: `<p>Texto arriba</p>
+<hr>
+<p>Texto abajo</p>`,
+            bold: `<p>Texto con <b>negrita visual</b> y <strong>énfasis fuerte</strong>.</p>`,
+            italic: `<p>Texto con <i>cursiva visual</i> y <em>énfasis</em>.</p>`,
+            blockquote: `<p>Antes de la cita.</p>
+<blockquote>Esta es una cita en bloque (con sangría por defecto).</blockquote>`,
+            code: `<p>La etiqueta <code>&lt;p&gt;</code> sirve para crear párrafos.</p>`,
+            pre: `<pre><code>GET / HTTP/1.1
+Host: exemplo.local</code></pre>`,
+            ul: `<ul type="circle">
+    <li>Un pitido agudo de conexión</li>
+    <li>Un ruido parecido a estática</li>
+    <li>Silencio cando por fin conectaba</li>
+</ul>`,
+            ol: `<ol start="5" type="1">
+    <li>Quinto elemento</li>
+    <li>Sexto elemento
+        <ul type="square">
+            <li>Sublista anidada dentro del li</li>
+        </ul>
+    </li>
+</ol>`,
+            tabla: `<table border="1" cellpadding="5">
+    <tr>
+        <th>Etiqueta</th>
+        <th>Uso</th>
+    </tr>
+    <tr>
+        <td>&lt;p&gt;</td>
+        <td>Párrafo</td>
+    </tr>
+</table>`,
+            entidades: `<p>Ejemplo: &lt;p&gt;hola&lt;/p&gt; &mdash; Historia &amp; curiosidades (20&deg;C, 15&euro; / 15&#36;).</p>`,
+            enlace: `<ul>
+    <li><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">W3Schools</a> (pestaña nueva segura)</li>
+    <li><a href="s2_exercicio2_iframe.html">Siguiente ejercicio</a> (misma pestaña)</li>
+    <li><a href="tortilla-de-patacas.html" download>Descargar receta</a></li>
+</ul>`,
+            imagen: `<img src="imaxe-inexistente.png" alt="Texto alternativo si falla la carga" width="300" height="200" title="Tooltip al pasar el ratón">`,
+            iframe: `<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-8.7371%2C42.2261%2C-8.7071%2C42.2461&amp;layer=mapnik" width="400" height="220" title="Mapa de Vigo" loading="lazy"></iframe>`,
+            enlaces: `<p><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">W3Schools</a> · <a href="s2_exercicio2_iframe.html">Siguiente</a> · <a href="tortilla-de-patacas.html" download>Receta</a></p>
+<img src="imaxe-inexistente.png" alt="Texto alternativo si falla" width="300" height="200" title="Tooltip">
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-8.7371%2C42.2261%2C-8.7071%2C42.2461&amp;layer=mapnik" width="400" height="220" title="Mapa de Vigo" loading="lazy"></iframe>`
+        };
+
+        const panel = document.getElementById("panel-practica");
+        const fab = document.getElementById("fab-practica");
+        const btnCerrar = document.getElementById("btn-cerrar-panel");
+        const textarea = document.getElementById("codigo-prueba");
+        const iframe = document.getElementById("vista-previa");
+        const btnEjecutar = document.getElementById("btn-ejecutar");
+        const btnGuardar = document.getElementById("btn-guardar");
+        const btnDeshacer = document.getElementById("btn-deshacer");
+        const btnLimpiar = document.getElementById("btn-limpiar");
+        const listaRegistro = document.getElementById("lista-registro");
+        const chequeoEstructura = document.getElementById("chequeo-estructura");
+        const retoActivoBanner = document.getElementById("reto-activo-banner");
+        const retoActivoTitulo = document.getElementById("reto-activo-titulo");
+        const retoActivoInstrucciones = document.getElementById("reto-activo-instrucciones");
+        const btnSalirReto = document.getElementById("btn-salir-reto");
+        let retoActivo = null;
+
+        function abrirPanel() {
+            panel.classList.add("abierto");
+            textarea.focus();
+        }
+
+        function cerrarPanel() {
+            panel.classList.remove("abierto");
+        }
+
+        const validadoresRetos = {
+            "1.1": {
+                titulo: "1.1: Esqueleto completo con tildes y eñe",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<!doctype\s+html>/i.test(raw)) faltan.push("<!DOCTYPE html>");
+                    if (!/<html[^>]*lang=["']?es["']?[^>]*>/i.test(raw)) faltan.push('<html lang="es">');
+                    if (!/<\/html>/i.test(raw)) faltan.push("</html>");
+                    if (!/<head[^>]*>/i.test(raw)) faltan.push("<head>");
+                    if (!/<\/head>/i.test(raw)) faltan.push("</head>");
+                    if (!/<meta[^>]*charset=["']?utf-8["']?[^>]*>/i.test(raw)) faltan.push('<meta charset="UTF-8">');
+                    if (!/<title[^>]*>[^<]+<\/title>/i.test(raw)) faltan.push("<title> con texto");
+                    if (!/<body[^>]*>/i.test(raw)) faltan.push("<body>");
+                    if (!/<\/body>/i.test(raw)) faltan.push("</body>");
+                    if (!/<h1[^>]*>.*<\/h1>/is.test(raw)) faltan.push("un <h1> dentro de <body>");
+                    if (!/[áéíóúÁÉÍÓÚ]/.test(raw) || !/[ñÑ]/.test(raw)) faltan.push("una frase con tildes y ñ");
+                    return faltan;
+                }
+            },
+            "1.2": {
+                titulo: "1.2: Caza el fallo de cierre",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<!doctype\s+html>/i.test(raw)) faltan.push("<!DOCTYPE html>");
+                    if (!/<head[^>]*>/i.test(raw) || !/<\/head>/i.test(raw)) faltan.push("<head> y </head>");
+                    if (!/<meta[^>]*charset=["']?utf-8["']?[^>]*>/i.test(raw)) faltan.push('<meta charset="UTF-8">');
+                    if (faltan.length > 0) {
+                        return ["¡Bien! El comprobador ha detectado el fallo que provocaste: " + faltan.join(", ") + ". Ahora corrígelo para que vuelva a salir en verde."];
+                    }
+                    return [];
+                }
+            },
+            "2.1": {
+                titulo: "2.1: Jerarquía de títulos y separador",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<h1[^>]*>.*<\/h1>/is.test(raw)) faltan.push("<h1>...</h1>");
+                    if (!/<h2[^>]*>.*<\/h2>/is.test(raw)) faltan.push("<h2>...</h2>");
+                    if (!/<h3[^>]*>.*<\/h3>/is.test(raw)) faltan.push("<h3>...</h3>");
+                    if (!/<hr\s*\/?>/i.test(raw)) faltan.push("<hr>");
+                    else if (!/<\/h2>[\s\S]*?<hr\s*\/?>[\s\S]*?<h3/i.test(raw)) {
+                        faltan.push("colocar <hr> entre </h2> y <h3>");
+                    }
+                    return faltan;
+                }
+            },
+            "2.2": {
+                titulo: "2.2: Dos líneas pegadas vs. dos párrafos",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    const ps = raw.match(/<p[^>]*>[\s\S]*?<\/p>/gi) || [];
+                    if (ps.length < 3) faltan.push("al menos 3 etiquetas <p>...</p> (1 con <br> y 2 separadas)");
+                    if (!/<p[^>]*>[\s\S]*?<br\s*\/?>[\s\S]*?<\/p>/i.test(raw)) faltan.push("un <p> con <br> dentro");
+                    return faltan;
+                }
+            },
+            "2.3": {
+                titulo: "2.3: Énfasis y cita en bloque",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<strong[^>]*>.*<\/strong>/is.test(raw)) faltan.push("<strong>...</strong>");
+                    if (!/<em[^>]*>.*<\/em>/is.test(raw)) faltan.push("<em>...</em>");
+                    if (!/<blockquote[^>]*>[\s\S]*?<\/blockquote>/i.test(raw)) faltan.push("<blockquote>...</blockquote>");
+                    return faltan;
+                }
+            },
+            "2.4": {
+                titulo: "2.4: Bloque de código alineado",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    const preMatch = raw.match(/<pre[^>]*>\s*<code[^>]*>([\s\S]*?)<\/code>\s*<\/pre>/i);
+                    if (!preMatch) {
+                        faltan.push("un bloque <pre><code>...</code></pre>");
+                    } else {
+                        const lineas = preMatch[1].split("\n").filter(l => l.trim().length > 0);
+                        if (lineas.length < 2) faltan.push("al menos 2 líneas dentro de <pre><code>");
+                        else if (/^[ \t]+/.test(lineas[1])) faltan.push("quitar espacios/tabuladores al inicio de la segunda línea en <pre><code>");
+                    }
+                    const sinPre = raw.replace(/<pre[^>]*>[\s\S]*?<\/pre>/gi, "");
+                    if (!/<code[^>]*>.*<\/code>/is.test(sinPre)) faltan.push("una etiqueta <code> en línea fuera de <pre>");
+                    return faltan;
+                }
+            },
+            "3.1": {
+                titulo: '3.1: Viñetas con type="circle" y "square"',
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<ul[^>]*type=["']?circle["']?[^>]*>/i.test(raw)) faltan.push('<ul type="circle">');
+                    if (!/<ul[^>]*type=["']?square["']?[^>]*>/i.test(raw)) faltan.push('<ul type="square">');
+                    const lis = raw.match(/<li[^>]*>/gi) || [];
+                    if (lis.length < 5) faltan.push("al menos 5 elementos <li> en total (3 + 2)");
+                    return faltan;
+                }
+            },
+            "3.2": {
+                titulo: "3.2: Lista numerada desde 10",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<ol[^>]*start=["']?10["']?[^>]*>/i.test(raw)) faltan.push('<ol start="10">');
+                    if (!/<\/ol>/i.test(raw)) faltan.push("</ol>");
+                    const lis = raw.match(/<li[^>]*>/gi) || [];
+                    if (lis.length < 3) faltan.push("3 elementos <li>");
+                    if (!/&lt;hr&gt;/i.test(raw)) faltan.push("mostrar &lt;hr&gt; como texto escapado");
+                    if (!/&mdash;|—/.test(raw)) faltan.push("incluir &mdash; (raya larga)");
+                    return faltan;
+                }
+            },
+            "3.3": {
+                titulo: "3.3: Lista al revés y en romanos",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<ol[^>]*\breversed\b[^>]*>/i.test(raw)) faltan.push("<ol reversed>");
+                    if (!/<ol[^>]*type=["']?I["'][^>]*>/i.test(raw)) faltan.push('<ol type="I">');
+                    const lis = raw.match(/<li[^>]*>/gi) || [];
+                    if (lis.length < 6) faltan.push("al menos 6 elementos <li> en total (3 + 3)");
+                    return faltan;
+                }
+            },
+            "3.4": {
+                titulo: "3.4: Lista anidada dentro de <li>",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<ol[^>]*type=["']?a["'][^>]*>/i.test(raw)) faltan.push('<ol type="a">');
+                    if (!/<li[^>]*>[\s\S]*?<ul[^>]*type=["']?disc["']?[^>]*>[\s\S]*?<\/ul>[\s\S]*?<\/li>/i.test(raw)) {
+                        faltan.push('una sublista <ul type="disc"> metida dentro de un <li>');
+                    }
+                    return faltan;
+                }
+            },
+            "4.1": {
+                titulo: "4.1: Tabla básica de 3 columnas",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<table[^>]*border=["']?1["']?[^>]*>/i.test(raw)) faltan.push('<table border="1">');
+                    if (!/cellpadding=["']?5["']?/i.test(raw)) faltan.push('cellpadding="5"');
+                    if (!/<\/table>/i.test(raw)) faltan.push("</table>");
+                    const ths = raw.match(/<th[^>]*>/gi) || [];
+                    if (ths.length < 3) faltan.push("3 celdas de encabezado <th>");
+                    const tds = raw.match(/<td[^>]*>/gi) || [];
+                    if (tds.length < 6) faltan.push("6 celdas de datos <td> (2 filas de 3)");
+                    return faltan;
+                }
+            },
+            "4.2": {
+                titulo: "4.2: Tabla de entidades",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<table[^>]*>[\s\S]*?<\/table>/i.test(raw)) faltan.push("<table>...</table>");
+                    const ths = raw.match(/<th[^>]*>/gi) || [];
+                    if (ths.length < 2) faltan.push("al menos 2 encabezados <th>");
+                    const tds = raw.match(/<td[^>]*>/gi) || [];
+                    if (tds.length < 6) faltan.push("al menos 3 filas de datos (6 celdas <td>)");
+                    if (!/&amp;/.test(raw)) faltan.push("mostrar código de entidad escapado (ej. &amp;lt;)");
+                    return faltan;
+                }
+            },
+            "5.1": {
+                titulo: "5.1: Escapar etiquetas y ampersand",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/&lt;p&gt;/i.test(raw)) faltan.push("&lt;p&gt;");
+                    if (!/&amp;/.test(raw)) faltan.push("&amp;");
+                    return faltan;
+                }
+            },
+            "5.2": {
+                titulo: "5.2: Monedas y temperaturas",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/&euro;/i.test(raw)) faltan.push("&euro;");
+                    if (!/&#36;/.test(raw)) faltan.push("&#36;");
+                    if (!/&pound;/i.test(raw)) faltan.push("&pound;");
+                    if (!/&deg;/i.test(raw)) faltan.push("&deg;");
+                    if (!/&mdash;/i.test(raw)) faltan.push("&mdash;");
+                    return faltan;
+                }
+            },
+            "5.3": {
+                titulo: "5.3: Símbolos matemáticos y flechas",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/&times;/i.test(raw)) faltan.push("&times;");
+                    if (!/&divide;/i.test(raw)) faltan.push("&divide;");
+                    if (!/&ne;/i.test(raw)) faltan.push("&ne;");
+                    if (!/&le;/i.test(raw)) faltan.push("&le;");
+                    if (!/&ge;/i.test(raw)) faltan.push("&ge;");
+                    if (!/&rarr;/i.test(raw)) faltan.push("&rarr;");
+                    return faltan;
+                }
+            },
+            "6.1": {
+                titulo: "6.1: Enlace externo seguro, interno y descarga",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    const enlaces = raw.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) || [];
+                    if (enlaces.length < 3) faltan.push("3 enlaces <a>");
+                    if (!/<a[^>]*target=["']?_blank["']?[^>]*>/i.test(raw)) faltan.push('target="_blank"');
+                    if (!/<a[^>]*rel=["'][^"']*noopener[^"']*noreferrer[^"']*["']?[^>]*>/i.test(raw)) faltan.push('rel="noopener noreferrer"');
+                    if (!/<a[^>]*\bdownload\b[^>]*>/i.test(raw)) faltan.push("atributo download");
+                    return faltan;
+                }
+            },
+            "6.2": {
+                titulo: "6.2: Imagen con respaldo alt y tooltip",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    const imgMatch = raw.match(/<img\b[^>]*>/i);
+                    if (!imgMatch) {
+                        faltan.push("etiqueta <img>");
+                    } else {
+                        const tag = imgMatch[0];
+                        if (!/\bsrc=["'][^"']+["']/i.test(tag)) faltan.push("src");
+                        if (!/\balt=["'][^"']+["']/i.test(tag)) faltan.push("alt");
+                        if (!/\bwidth=["']?\d+["']?/i.test(tag) || !/\bheight=["']?\d+["']?/i.test(tag)) faltan.push("width y height");
+                        if (!/\btitle=["'][^"']+["']/i.test(tag)) faltan.push("title");
+                    }
+                    return faltan;
+                }
+            },
+            "6.3": {
+                titulo: "6.3: Mapa incrustado con iframe",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    const iframeMatch = raw.match(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/i);
+                    if (!iframeMatch) {
+                        faltan.push("<iframe>...</iframe>");
+                    } else {
+                        const tag = iframeMatch[0];
+                        if (!/\bsrc=["'][^"']+["']/i.test(tag)) faltan.push("src");
+                        if (!/\bwidth=["']?\d+["']?/i.test(tag) || !/\bheight=["']?\d+["']?/i.test(tag)) faltan.push("width y height");
+                        if (!/\btitle=["'][^"']+["']/i.test(tag)) faltan.push("title");
+                        if (!/\bloading=["']?lazy["']?/i.test(tag)) faltan.push('loading="lazy"');
+                    }
+                    return faltan;
+                }
+            },
+            "4.3": {
+                titulo: "4.3: Comparativa de tarifas con monedas",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<table[^>]*border=["']?1["']?[^>]*>/i.test(raw)) faltan.push('<table border="1">');
+                    if (!/cellpadding=["']?5["']?/i.test(raw)) faltan.push('cellpadding="5"');
+                    const ths = raw.match(/<th[^>]*>/gi) || [];
+                    if (ths.length < 3) faltan.push("3 encabezados <th>");
+                    const tds = raw.match(/<td[^>]*>/gi) || [];
+                    if (tds.length < 6) faltan.push("al menos 2 filas de datos (6 <td>)");
+                    if (!/&euro;|&#36;|&pound;/i.test(raw)) faltan.push("moneda (&euro;, &#36; o &pound;)");
+                    if (!/&le;|&ge;/i.test(raw)) faltan.push("símbolo &le; o &ge;");
+                    return faltan;
+                }
+            },
+            "4.4": {
+                titulo: "4.4: Forense HTML — tabla sin cerrar",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<table[^>]*>/i.test(raw)) faltan.push("<table>");
+                    if (!/<\/table>/i.test(raw)) faltan.push("falta cerrar </table> (fallo detectado; repáralo para aprobar)");
+                    return faltan;
+                }
+            },
+            "6.4": {
+                titulo: "6.4: Índice navegable con anclas",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<ul[^>]*>[\s\S]*?<\/ul>/i.test(raw)) faltan.push("lista <ul>");
+                    const anclas = raw.match(/<a[^>]*href=["']#[^"']+["'][^>]*>/gi) || [];
+                    if (anclas.length < 2) faltan.push('al menos 2 enlaces con href="#..."');
+                    if (!/id=["'][^"']+["']/i.test(raw)) faltan.push('al menos un destino con id="..."');
+                    return faltan;
+                }
+            },
+            "6.5": {
+                titulo: "6.5: Ficha completa media + descarga",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<a[^>]*target=["']?_blank["']?[^>]*>/i.test(raw)) faltan.push('enlace con target="_blank"');
+                    if (!/<a[^>]*rel=["'][^"']*noopener[^"']*noreferrer[^"']*["']?[^>]*>/i.test(raw)) faltan.push('rel="noopener noreferrer"');
+                    if (!/<a[^>]*download[^>]*>/i.test(raw)) faltan.push("enlace con download");
+                    if (!/<img[^>]*alt=["'][^"']+["'][^>]*>/i.test(raw)) faltan.push("<img> con alt");
+                    if (!/<iframe[^>]*loading=["']?lazy["']?[^>]*>/i.test(raw)) faltan.push('<iframe> con loading="lazy"');
+                    return faltan;
+                }
+            },
+            "M1": {
+                titulo: "M1: Mini-ficha de receta",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<h2[^>]*>.*<\/h2>/is.test(raw)) faltan.push("<h2>");
+                    if (!/<ul[^>]*type=["']?circle["']?[^>]*>/i.test(raw)) faltan.push('<ul type="circle">');
+                    if (!/<ol[^>]*>/i.test(raw)) faltan.push("<ol>");
+                    if (!/<blockquote[^>]*>/i.test(raw)) faltan.push("<blockquote>");
+                    if (!/<p[^>]*>[\s\S]*?<br\s*\/?>[\s\S]*?<\/p>/i.test(raw)) faltan.push("<p> con <br>");
+                    if (!/&copy;/i.test(raw)) faltan.push("&copy;");
+                    return faltan;
+                }
+            },
+            "M2": {
+                titulo: "M2: Mini-guía de terminal y tabla",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<h2[^>]*>.*<\/h2>/is.test(raw)) faltan.push("<h2>");
+                    if (!/<pre[^>]*>\s*<code[^>]*>/i.test(raw)) faltan.push("<pre><code>");
+                    if (!/<hr\s*\/?>/i.test(raw)) faltan.push("<hr>");
+                    if (!/<table[^>]*border=["']?1["']?[^>]*>/i.test(raw)) faltan.push('<table border="1" cellpadding="5">');
+                    return faltan;
+                }
+            },
+            "M3": {
+                titulo: "M3: Cartel de evento con fecha y requisitos",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<h1[^>]*>.*<\/h1>/is.test(raw)) faltan.push("<h1>");
+                    if (!/<h2[^>]*>.*<\/h2>/is.test(raw)) faltan.push("<h2>");
+                    if (!/<hr\s*\/?>/i.test(raw)) faltan.push("<hr>");
+                    if (!/<p[^>]*>[\s\S]*?<br\s*\/?>[\s\S]*?<\/p>/i.test(raw)) faltan.push("<p> con <br>");
+                    const lis = raw.match(/<li[^>]*>/gi) || [];
+                    if (lis.length < 2) faltan.push("lista <ul> con al menos 2 <li>");
+                    if (!/&euro;|&copy;/i.test(raw)) faltan.push("&euro; o &copy;");
+                    return faltan;
+                }
+            },
+            "M4": {
+                titulo: "M4: Ranking inverso con énfasis",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<ol[^>]*reversed[^>]*>/i.test(raw)) faltan.push("<ol reversed>");
+                    const lis = raw.match(/<li[^>]*>/gi) || [];
+                    if (lis.length < 3) faltan.push("3 elementos <li>");
+                    if (!/<strong[^>]*>.*<\/strong>/is.test(raw)) faltan.push("<strong>");
+                    if (!/<em[^>]*>.*<\/em>/is.test(raw)) faltan.push("<em>");
+                    return faltan;
+                }
+            },
+            "M5": {
+                titulo: "M5: Manual de bolsillo con código y tabla",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<h2[^>]*>.*<\/h2>/is.test(raw)) faltan.push("<h2>");
+                    if (!/<pre[^>]*>\s*<code[^>]*>/i.test(raw)) faltan.push("<pre><code>");
+                    const sinPre = raw.replace(/<pre[^>]*>[\s\S]*?<\/pre>/gi, "");
+                    if (!/<code[^>]*>.*<\/code>/is.test(sinPre)) faltan.push("<code> en línea fuera de <pre>");
+                    if (!/<table[^>]*>[\s\S]*?<\/table>/i.test(raw)) faltan.push("<table>");
+                    if (!/&amp;/.test(raw)) faltan.push("entidad escapada (&amp;)");
+                    return faltan;
+                }
+            },
+            "M6": {
+                titulo: "M6: Forense HTML — enlace inseguro y anidación",
+                comprobar: (raw) => {
+                    const faltan = [];
+                    if (!/<a[^>]*target=["']?_blank["']?[^>]*>/i.test(raw)) faltan.push('target="_blank"');
+                    if (!/<a[^>]*rel=["'][^"']*noopener[^"']*noreferrer[^"']*["']?[^>]*>/i.test(raw)) faltan.push('rel="noopener noreferrer"');
+                    if (!/<li[^>]*>[\s\S]*?<(ul|ol)[^>]*>[\s\S]*?<\/>[\s\S]*?<\/li>/i.test(raw)) {
+                        faltan.push("lista anidada dentro de un <li>");
+                    }
+                    return faltan;
+                }
+            }
+        };
+
+        function comprobarSintaxisHTML(codigo) {
+            const avisos = [];
+            // 1. Etiquetas sin cerrar con '>' (ej. `<h2 Subtitulo</h2>`, `<h2` al final o `<h2\n<hr>`)
+            const sinCerrarAngulo = [];
+            const lines = codigo.split("\n");
+            lines.forEach((line, idx) => {
+                const openCount = (line.match(/</g) || []).length;
+                const closeCount = (line.match(/>/g) || []).length;
+                if (openCount > closeCount) {
+                    const m = line.match(/<[^\n>]*/);
+                    sinCerrarAngulo.push("L" + (idx + 1) + ": " + (m ? m[0].trim() : line.trim()));
+                }
+            });
+            if (sinCerrarAngulo.length > 0) {
+                avisos.push("etiqueta sin cerrar con '>' (" + sinCerrarAngulo.join(", ") + ")");
+            }
+
+            // 2. Comprobar etiquetas de bloque/texto habituales (h1-h6, p, blockquote, pre, code, ul, ol, li, table, tr, th, td, title, head, body, html)
+            const voidTags = new Set(["br", "hr", "meta", "link", "img", "input"]);
+            const stack = [];
+            const tagRegex = /<\/?([a-zA-Z0-9-]+)(?:\s[^>]*)?\/?>/g;
+            let m;
+            while ((m = tagRegex.exec(codigo)) !== null) {
+                const full = m[0];
+                const name = m[1].toLowerCase();
+                if (full.endsWith("/>") || voidTags.has(name)) continue;
+                if (full.startsWith("</")) {
+                    const idx = stack.lastIndexOf(name);
+                    if (idx === -1) {
+                        avisos.push("cierre </" + name + "> sin apertura");
+                    } else {
+                        if (idx < stack.length - 1) {
+                            const sinCerrar = stack.slice(idx + 1).map(t => "<" + t + ">");
+                            avisos.push("falta cerrar " + sinCerrar.join(", ") + " antes de </" + name + ">");
+                        }
+                        stack.splice(idx);
+                    }
+                } else {
+                    stack.push(name);
+                }
+            }
+            if (stack.length > 0) {
+                avisos.push("sin cerrar: " + stack.map(t => "<" + t + ">").join(", "));
+            }
+            return avisos;
+        }
+
+        function comprobarRetoActivo(codigo) {
+            if (!retoActivo || !validadoresRetos[retoActivo]) return false;
+            const v = validadoresRetos[retoActivo];
+            const faltan = v.comprobar(codigo);
+            const sintaxis = retoActivo === "1.2" ? [] : comprobarSintaxisHTML(codigo);
+            if (faltan.length === 0 && sintaxis.length === 0) {
+                chequeoEstructura.className = "ok";
+                chequeoEstructura.textContent = "¡Correcto! Reto " + v.titulo + " superado.";
+            } else {
+                const partes = [];
+                if (faltan.length > 0) partes.push("falta: " + faltan.join(", "));
+                if (sintaxis.length > 0) partes.push("sintaxis: " + sintaxis.join(" | "));
+                chequeoEstructura.className = "aviso";
+                chequeoEstructura.textContent = "Revisa el reto " + v.titulo + " — " + partes.join(" · ");
+            }
+            return true;
+        }
+
+        function activarReto(rid) {
+            if (!validadoresRetos[rid]) return;
+            retoActivo = rid;
+            retoActivoTitulo.textContent = validadoresRetos[rid].titulo;
+            const btnReto = document.querySelector(`.btn-intentar-reto[data-reto="${rid}"]`);
+            const detailsReto = btnReto ? btnReto.closest("details.reto") : null;
+            const pInstrucciones = detailsReto ? detailsReto.querySelector("p") : null;
+            retoActivoInstrucciones.innerHTML = pInstrucciones ? pInstrucciones.innerHTML : "";
+            retoActivoBanner.classList.add("visible");
+            chequeoEstructura.className = "";
+            chequeoEstructura.textContent = "";
+            if (rid === "1.2") {
+                textarea.value = plantillas.estructura;
+                historial = [textarea.value];
+            } else if (rid === "4.4") {
+                textarea.value = plantillas.tabla;
+                historial = [textarea.value];
+            }
+            abrirPanel();
+            renderizar();
+        }
+
+        function desactivarReto() {
+            retoActivo = null;
+            retoActivoBanner.classList.remove("visible");
+            comprobarEstructura(textarea.value);
+        }
+
+        btnSalirReto.addEventListener("click", desactivarReto);
+
+        document.querySelectorAll(".btn-intentar-reto").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activarReto(btn.getAttribute("data-reto"));
+            });
+        });
+
+        function comprobarEstructura(codigo) {
+            const trimmed = codigo.trim();
+            if (!trimmed) {
+                chequeoEstructura.className = "";
+                chequeoEstructura.textContent = "";
+                return;
+            }
+            const c = trimmed.toLowerCase();
+            const esDocumentoCompleto = c.includes("<!doctype") || c.includes("<html") || c.includes("<head") || c.includes("<body");
+            if (!esDocumentoCompleto) {
+                const sintaxisLibre = comprobarSintaxisHTML(trimmed);
+                if (sintaxisLibre.length > 0) {
+                    chequeoEstructura.className = "aviso";
+                    chequeoEstructura.textContent = "Revisa la sintaxis: " + sintaxisLibre.join(" · ");
+                } else {
+                    chequeoEstructura.className = "ok";
+                    chequeoEstructura.textContent = "Sintaxis correcta en el fragmento.";
+                }
+                return;
+            }
+            const faltan = [];
+            if (!/<!doctype\s+html>/i.test(codigo)) faltan.push("<!DOCTYPE html>");
+            if (!/<html[^>]*>/i.test(codigo)) faltan.push("<html>");
+            if (!/<\/html>/i.test(codigo)) faltan.push("</html>");
+            if (!/<head[^>]*>/i.test(codigo)) faltan.push("<head>");
+            if (!/<\/head>/i.test(codigo)) faltan.push("</head>");
+            if (!/<meta[^>]*charset=["']?utf-8["']?[^>]*>/i.test(codigo)) faltan.push('<meta charset="UTF-8">');
+            if (!/<title[^>]*>.*<\/title>/is.test(codigo)) faltan.push("<title>...</title>");
+            if (!/<body[^>]*>/i.test(codigo)) faltan.push("<body>");
+            if (!/<\/body>/i.test(codigo)) faltan.push("</body>");
+
+            const sintaxis = comprobarSintaxisHTML(codigo);
+            if (faltan.length === 0 && sintaxis.length === 0) {
+                chequeoEstructura.className = "ok";
+                chequeoEstructura.textContent = "Estructura básica correcta: todas las etiquetas principales y cierres están presentes.";
+            } else {
+                const partes = [];
+                if (faltan.length > 0) partes.push("Falta o está mal cerrado: " + faltan.join(", "));
+                if (sintaxis.length > 0) partes.push("Sintaxis: " + sintaxis.join(" | "));
+                chequeoEstructura.className = "aviso";
+                chequeoEstructura.textContent = partes.join(" · ");
+            }
+        }
+
+        function renderizar() {
+            if (!comprobarRetoActivo(textarea.value)) {
+                comprobarEstructura(textarea.value);
+            }
+            iframe.srcdoc = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>body{font-family:system-ui,sans-serif;margin:12px;line-height:1.5;}</style></head><body>${textarea.value}</body></html>`;
+        }
+
+        fab.addEventListener("click", abrirPanel);
+        btnCerrar.addEventListener("click", cerrarPanel);
+        textarea.addEventListener("keydown", (e) => {
+            if (e.key === "Tab") {
+                e.preventDefault();
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                const indent = "    "; // 4 espacios (coincide con las plantillas)
+                textarea.value = textarea.value.substring(0, start) + indent + textarea.value.substring(end);
+                textarea.selectionStart = textarea.selectionEnd = start + indent.length;
+                guardarEnHistorial();
+            } else if (e.key === "Enter") {
+                e.preventDefault();
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                const lineStart = textarea.value.lastIndexOf("\n", start - 1) + 1;
+                const currentLine = textarea.value.substring(lineStart, start);
+                const match = currentLine.match(/^[ \t]*/);
+                const currentIndent = match ? match[0] : "";
+                const insertion = "\n" + currentIndent;
+                textarea.value = textarea.value.substring(0, start) + insertion + textarea.value.substring(end);
+                textarea.selectionStart = textarea.selectionEnd = start + insertion.length;
+                guardarEnHistorial();
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+                e.preventDefault();
+                deshacerCambio();
+            }
+        });
+
+        let historial = [];
+        let ignorarInput = false;
+
+        function guardarEnHistorial() {
+            const val = textarea.value;
+            if (historial.length === 0 || historial[historial.length - 1] !== val) {
+                historial.push(val);
+                if (historial.length > 50) historial.shift();
+            }
+        }
+
+        function deshacerCambio() {
+            if (historial.length > 1) {
+                historial.pop(); // quitar estado actual
+                const anterior = historial[historial.length - 1];
+                ignorarInput = true;
+                textarea.value = anterior;
+                ignorarInput = false;
+                renderizar();
+                textarea.focus();
+            }
+        }
+
+        textarea.addEventListener("input", () => {
+            if (!ignorarInput) guardarEnHistorial();
+        });
+
+        btnDeshacer.addEventListener("click", deshacerCambio);
+        btnEjecutar.addEventListener("click", renderizar);
+        btnLimpiar.addEventListener("click", () => {
+            guardarEnHistorial();
+            textarea.value = "";
+            guardarEnHistorial();
+            iframe.srcdoc = "";
+            chequeoEstructura.className = "";
+            chequeoEstructura.textContent = "";
+            textarea.focus();
+        });
+
+        document.querySelectorAll(".btn-probar").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const clave = btn.getAttribute("data-tpl");
+                if (plantillas[clave]) {
+                    retoActivo = null;
+                    retoActivoBanner.classList.remove("visible");
+                    textarea.value = plantillas[clave];
+                    historial = [textarea.value];
+                    abrirPanel();
+                    renderizar();
+                }
+            });
+        });
+
+        const STORAGE_KEY = "chuleta_html_registro_v1";
+
+        function cargarRegistro() {
+            let items = [];
+            try {
+                items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            } catch (e) {
+                items = [];
+            }
+            listaRegistro.innerHTML = "";
+            if (items.length === 0) {
+                const li = document.createElement("li");
+                li.className = "etiqueta-seccion";
+                li.textContent = "Aún no has guardado ninguna prueba.";
+                listaRegistro.appendChild(li);
+                return;
+            }
+            items.forEach((codigo, idx) => {
+                const li = document.createElement("li");
+                li.className = "registro-item";
+                const pre = document.createElement("pre");
+                const code = document.createElement("code");
+                code.textContent = codigo;
+                pre.appendChild(code);
+
+                const acciones = document.createElement("div");
+                acciones.className = "registro-item-acciones";
+
+                const btnCargar = document.createElement("button");
+                btnCargar.type = "button";
+                btnCargar.className = "btn-secundario";
+                btnCargar.textContent = "Cargar";
+                btnCargar.addEventListener("click", () => {
+                    textarea.value = codigo;
+                    historial = [textarea.value];
+                    renderizar();
+                });
+
+                const btnBorrar = document.createElement("button");
+                btnBorrar.type = "button";
+                btnBorrar.className = "btn-secundario";
+                btnBorrar.textContent = "Borrar";
+                btnBorrar.addEventListener("click", () => {
+                    items.splice(idx, 1);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                    cargarRegistro();
+                });
+
+                acciones.appendChild(btnCargar);
+                acciones.appendChild(btnBorrar);
+                li.appendChild(pre);
+                li.appendChild(acciones);
+                listaRegistro.appendChild(li);
+            });
+        }
+
+        btnGuardar.addEventListener("click", () => {
+            const val = textarea.value.trim();
+            if (!val) return;
+            let items = [];
+            try {
+                items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            } catch (e) {
+                items = [];
+            }
+            items.unshift(val);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            cargarRegistro();
+        });
+
+        guardarEnHistorial();
+        cargarRegistro();
+    </script>
+</body>
+</html>
